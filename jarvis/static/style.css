@@ -1,0 +1,29 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #000; height: 100vh; display: grid; place-items: center; overflow: hidden;
+       font-family: "Segoe UI", system-ui, sans-serif; color: #cfeef5; }
+/* The stage always has the photo's shape, so percentages stay aligned. */
+#stage { position: relative; container-type: inline-size; aspect-ratio: var(--ratio, 2266 / 1200);
+         width: min(100vw, calc(100vh * var(--ratio-n, 1.8883))); }
+#photo, #fx { position: absolute; inset: 0; width: 100%; height: 100%; }
+#fx { pointer-events: none; mix-blend-mode: screen; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+/* Invisible hotspot over the microphone drawn in the photo */
+#mic { position: absolute; left: 6%; top: 60.8%; width: 3.6%; aspect-ratio: 1; border-radius: 50%;
+       background: transparent; border: 0; touch-action: none; }
+#mic:hover, #mic:focus-visible { box-shadow: 0 0 1.2cqw #7fd8ec; outline: none; }
+#transcript { position: absolute; left: 75%; top: 59%; width: 22.5%; height: 18%; overflow-y: auto;
+              font-size: max(11px, .8cqw); line-height: 1.5; scrollbar-width: thin; }
+#transcript p { margin-bottom: .5em; }
+#transcript .user { color: #7fa9b3; }
+#notice { position: absolute; left: 36%; width: 41%; top: 8%; text-align: center; padding: .5em 1em;
+          font-size: max(11px, .85cqw); color: #ffc96b; border: 1px solid #ffc96b66; background: #000d; }
+#form { position: absolute; left: 41%; width: 31%; top: 74.5%; display: flex; gap: .4cqw;
+        font-size: max(11px, .8cqw); }
+#form input, #form button { background: #000a; border: 1px solid #7fd8ec44; padding: .4em .8em; }
+#form input { flex: 1; min-width: 0; }
+#form input:focus { outline: 1px solid #7fd8ec; }
+#start { position: absolute; inset: 0; display: grid; place-items: end center; padding-bottom: 14%; }
+#start button { background: #000c; border: 1px solid #7fd8ec; padding: .7em 1.6em; letter-spacing: .15em;
+                font-size: max(12px, 1cqw); }
+[hidden] { display: none !important; }

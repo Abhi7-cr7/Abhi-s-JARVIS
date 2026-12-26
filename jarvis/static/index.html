@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>J.A.R.V.I.S</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="stage">
+    <img id="photo" src="interface.png" alt="JARVIS interface">
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <button id="mic" title="Hold to talk (or hold Space)" aria-label="Hold to talk"></button>
+    <div id="transcript" aria-live="polite"></div>
+    <div id="notice" role="alert" hidden></div>
+    <form id="form">
+      <input id="text" autocomplete="off" maxlength="2000" placeholder="Type, or hold Space to talk">
+      <button type="submit">Send</button>
+      <button type="button" id="clear" title="Clear conversation">Clear</button>
+    </form>
+    <div id="start"><button type="button">Click to wake JARVIS</button></div>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
